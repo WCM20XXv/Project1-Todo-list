@@ -81,22 +81,23 @@ def find_and_mark_task(description, todo_list):
 
 def update_due_date(due_date, description, todo_list):
     for task in todo_list:
-        if task[2].lower() ==description.lower():
+        if task[2].lower() == description.lower():
             if task[4] == True:
                 print(f"error: Cannot update due date. Task {task[2]} is already completed.")
             else:
                 task[0] = due_date
                 print(f"Updated due date for {task[2]} to {due_date}")
             return
-        print(f"error: Task with description {description} not found.")
+    print(f"error: Task with description {description} not found.")
             
 
 
 def save_to_file(filename, todo_list):
     try:
+        incomplete_tasks = [task for task in todo_list if not task[4]]
         with open(filename, 'w') as file:
-            json.dump(todo_list, file)
-        print(f"Saved {len(todo_list)} tasks to {filename}")
+            json.dump(incomplete_tasks, file)
+        print(f"Saved {len(incomplete_tasks)} incomplete tasks to {filename}")
     except Exception as e:
         print(f"error: could not save to {filename}. Reason: {e}")
 
